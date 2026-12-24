@@ -1,0 +1,34 @@
+Script started on 2026-12-24 19:51:12+00:00 [COMMAND="./minishell" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="131" LINES="19"]
+Welcome to Mini Shell!
+minishell> pwd
+ls
+echo Hello World
+cd src
+pwd
+cd ..
+echo $HOME
+echo $USER
+echo $UNDEFINED_VARIABLE
+ls | wc -l
+echo Hello Fatima > test.txt
+cat < test.txt
+echo Welcome >> test.txt
+cat test.txt/workspaces/MiniShell-
+minishell> Makefile  README.md  documentation  lex.yy.c  minishell  screenshots  shell.tab.c  shell.tab.h	src  test.txt
+minishell> Hello World
+minishell> minishell> /workspaces/MiniShell-/src
+minishell> minishell> /home/codespace
+minishell> codespace
+minishell> 
+minishell> 10
+minishell> Hello Fatima
+minishell> Hello Fatima
+Welcome to Mini Shell
+minishell> Welcome
+minishell> 
+Hello Fatima
+Welcome to Mini Shell
+minishell> exit
+Goodbye!
+
+Script done on 2026-12-24 19:52:33+00:00 [COMMAND_EXIT_CODE="0"]
