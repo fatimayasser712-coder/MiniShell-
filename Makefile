@@ -3,7 +3,7 @@ CC = gcc
 FLEX = flex
 BISON = bison
 
-CFLAGS = -Wall -Wextra -g -D_POSIX_C_SOURCE=200809L
+CFLAGS = -Wall -Wextra -g -D_POSIX_C_SOURCE=200809L -Isrc
 
 TARGET = minishell
 

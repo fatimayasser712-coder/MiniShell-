@@ -1,0 +1,6 @@
+
+minishell
+lex.yy.c
+shell.tab.c
+shell.tab.h
+test.txt
