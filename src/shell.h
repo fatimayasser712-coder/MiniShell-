@@ -24,6 +24,8 @@ typedef struct Pipeline {
 
 extern Pipeline *parsed_pipeline;
 
+char *expand_variables(const char *input);
+
 Command *create_command(void);
 void add_argument(Command *cmd, char *argument);
 void free_command(Command *cmd);

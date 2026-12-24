@@ -11,6 +11,104 @@
 #include <string.h>
 #include <errno.h>
 
+
+char *expand_variables(const char *input)
+{
+    if (input == NULL)
+        return NULL;
+
+    size_t capacity = strlen(input) + 1;
+    size_t length = 0;
+
+    char *result = malloc(capacity);
+
+    if (result == NULL)
+        return NULL;
+
+    for (size_t i = 0; input[i] != '\0';)
+    {
+        if (input[i] == '$' &&
+            (input[i + 1] == '_' ||
+             (input[i + 1] >= 'A' && input[i + 1] <= 'Z') ||
+             (input[i + 1] >= 'a' && input[i + 1] <= 'z')))
+        {
+            size_t start = i + 1;
+            size_t end = start;
+
+            while (input[end] == '_' ||
+                   (input[end] >= 'A' && input[end] <= 'Z') ||
+                   (input[end] >= 'a' && input[end] <= 'z') ||
+                   (input[end] >= '0' && input[end] <= '9'))
+            {
+                end++;
+            }
+
+            size_t name_length = end - start;
+            char *name = malloc(name_length + 1);
+
+            if (name == NULL)
+            {
+                free(result);
+                return NULL;
+            }
+
+            memcpy(name, input + start, name_length);
+            name[name_length] = '\0';
+
+            const char *value = getenv(name);
+            free(name);
+
+            if (value == NULL)
+                value = "";
+
+            size_t value_length = strlen(value);
+
+            while (length + value_length + 1 > capacity)
+            {
+                capacity *= 2;
+
+                char *new_result = realloc(result, capacity);
+
+                if (new_result == NULL)
+                {
+                    free(result);
+                    return NULL;
+                }
+
+                result = new_result;
+            }
+
+            memcpy(result + length, value, value_length);
+            length += value_length;
+            i = end;
+        }
+        else
+        {
+            if (length + 2 > capacity)
+            {
+                capacity *= 2;
+
+                char *new_result = realloc(result, capacity);
+
+                if (new_result == NULL)
+                {
+                    free(result);
+                    return NULL;
+                }
+
+                result = new_result;
+            }
+
+            result[length++] = input[i++];
+        }
+    }
+
+    result[length] = '\0';
+
+    return result;
+}
+
+
 Command *create_command(void)
 {
     Command *cmd = malloc(sizeof(Command));
@@ -57,7 +155,7 @@ void add_argument(Command *cmd, char *argument)
         cmd->capacity = new_capacity;
     }
 
-    cmd->argv[cmd->argc] = strdup(argument);
+    cmd->argv[cmd->argc] = expand_variables(argument);
 
     if (cmd->argv[cmd->argc] == NULL)
     {
